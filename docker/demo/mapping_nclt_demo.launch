@@ -1,0 +1,6 @@
+<launch>
+  <!-- Headless VoxelMap++ (no RViz); same node as launch/mapping_velodyne.launch with a demo config. -->
+  <arg name="config" default="/demo/velodyne_nclt_demo.yaml" />
+  <rosparam command="load" file="$(arg config)" />
+  <node pkg="voxel_map_plus" type="voxel_mapping_plus_odom" name="voxel_mapping_plus_odom" output="screen" required="true"/>
+</launch>

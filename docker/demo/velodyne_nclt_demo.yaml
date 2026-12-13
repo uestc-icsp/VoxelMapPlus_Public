@@ -1,0 +1,48 @@
+# VoxelMap++ on NCLT (Velodyne HDL-32E + Microstrain MS25 IMU, bags made by nclt_to_bag.py).
+# Mapping/noise values are the upstream config/velodyne.yaml ones except voxel_size (1.0 instead of 0.5). Sensor entries are NCLT specific:
+# Velodyne input, IMU on, and the LiDAR pose in the IMU frame. The MS25 is taken as aligned with the NCLT
+# body frame; Velodyne in body frame from the NCLT paper: [0.002, -0.004, -0.957] m,
+# rpy [0.807, 0.166, -90.703] deg (same extrinsic as the FAST-LIO2 NCLT run used for comparison).
+common:
+    lid_topic:  "/velodyne_points"
+    imu_topic:  "/imu/data"
+
+preprocess:
+    lidar_type: 2                # 1 Livox, 2 Velodyne, 3 L515
+    scan_line: 32
+    blind: 2
+    point_filter_num: 1
+    calib_laser: false
+
+mapping:
+    down_sample_size: 0.5
+    max_iteration: 3
+    voxel_size: 1.0   # upstream 0.5 (Livox HAP) diverges on NCLT after ~110 s; 2.0 also diverges
+    plannar_threshold: 0.01
+    max_points_size: 100
+    update_size_threshold: 5
+    sigma_num: 3
+
+noise_model:
+    ranging_cov: 0.02
+    angle_cov: 0.1
+    acc_cov_scale: 1.0
+    gyr_cov_scale: 0.5
+
+imu:
+    imu_en: true
+    extrinsic_T: [ 0.002, -0.004, -0.957 ]
+    extrinsic_R: [ -0.0122693,  0.9998251, -0.0141188,
+                   -0.9999205, -0.0123089, -0.0027239,
+                   -0.0028972,  0.0140843,  0.9998966 ]
+
+visualization:
+    pub_voxel_map: false
+    pub_voxel_map_period: 50
+    pub_point_cloud: false
+    dense_map_enable: false
+    pub_point_cloud_skip: 5
+
+Result:
+    write_kitti_log: false
+    result_path: ""
